@@ -74,7 +74,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .export:hover{background:#dcfae1}
 .ghost{font:700 .8rem var(--font);color:var(--on-g);background:transparent;border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:999px;cursor:pointer}
 .top{padding-top:max(22px,env(safe-area-inset-top,0px))}
-body.ro #addLink,body.ro #groupLink,body.ro .del,body.ro .unlink{display:none!important}
+body.ro #addLink,body.ro #groupLink,body.ro .del,body.ro .unlink,body.ro .payall{display:none!important}
+.c-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.payall{font:700 .74rem var(--font);padding:5px 10px;border-radius:999px;border:0;background:var(--okbg);color:var(--ok);cursor:pointer;white-space:nowrap}
+.payall.armed{background:var(--ok);color:#fff}
 body.ro .toggle{cursor:default}
 body.ro .person input{pointer-events:none}
 /* section */
@@ -639,12 +642,12 @@ function buildPeople(){
           <input id="gname${u.gi}" aria-label="Naziv grupe" maxlength="30"><span class="g-tag">Grupa</span></div>
         <div class="g-row"><div><div class="owe num" id="uowe${ui}"></div><div class="g-members" id="gmem${u.gi}"></div></div>
           <button class="unlink" id="unlink${u.gi}">Razdvoji</button></div>
-        <div class="mini"><i id="umini${ui}"></i></div><span class="chip" id="uchip${ui}"></span></div>`;
+        <div class="mini"><i id="umini${ui}"></i></div><div class="c-foot"><span class="chip" id="uchip${ui}"></span><button class="payall" id="upay${ui}" hidden></button></div></div>`;
     }
     const i=u.members[0];
     return `<div class="person" style="--pc:${PCOL[i]}">
       <div class="p-head"><div class="avatar" data-av="${i}"></div><input id="name${i}" aria-label="Ime osobe ${i+1}" maxlength="20"></div>
-      <div class="owe num" id="uowe${ui}"></div><div class="mini"><i id="umini${ui}"></i></div><span class="chip" id="uchip${ui}"></span></div>`;
+      <div class="owe num" id="uowe${ui}"></div><div class="mini"><i id="umini${ui}"></i></div><div class="c-foot"><span class="chip" id="uchip${ui}"></span>${i===0?"":`<button class="payall" id="upay${ui}" hidden></button>`}</div></div>`;
   }).join("");
   U.forEach(u=>{
     if(u.type==="group"){
@@ -729,7 +732,37 @@ function renderPeople(list,owed,due,mine){
     else if(ow<0.005){c.className="chip ok";c.textContent="✓ podmireno"}
     else if(ow<du-0.005){c.className="chip due";c.textContent="još "+fmt(ow)}
     else{c.className="chip due";c.textContent=u.type==="group"?"grupa duguje":"duguje"}
+    const pb=$("upay"+ui);if(pb){
+      const open=openDebt(u.members);
+      pb.hidden=RO||open.total<0.005;
+      const armed=payArmed===u.members.join();
+      pb.classList.toggle("armed",armed);
+      pb.textContent=armed?`Sigurno? Označi ${fmt(open.total)}`:"✓ Platio";
+      pb.title=`Označi sve neplaćene režije do ${MONTHS[cur.getMonth()]} kao plaćene`;
+      pb.onclick=()=>payAll(u.members);
+    }
   });
+}
+// everything still open for these people, up to and including the month being viewed
+function openDebt(members){
+  const upto=ym(cur),items=[];let total=0;
+  bills.forEach(b=>{if(!b.month||b.month>upto)return;const sh=shares(b.amount,whoOf(b));
+    const keys=members.filter(k=>sh[k]&&!(b.paid&&b.paid["p"+(k+1)]));
+    if(keys.length){items.push({b,keys});total+=keys.reduce((s,k)=>s+sh[k],0)}});
+  return {items,total:Math.round(total*100)/100};
+}
+let payArmed=null,payTimer=null;
+async function payAll(members){
+  if(RO)return;
+  const key=members.join();
+  if(payArmed!==key){payArmed=key;render();clearTimeout(payTimer);payTimer=setTimeout(()=>{if(payArmed===key){payArmed=null;render()}},4000);return}
+  payArmed=null;clearTimeout(payTimer);
+  const {items,total}=openDebt(members);
+  try{
+    for(const {b,keys} of items){const paid={...(b.paid||{})};keys.forEach(k=>paid["p"+(k+1)]=true);await patchBill(b.id,{paid})}
+    toast(`Označeno plaćeno: ${fmt(total)}`);
+  }catch(e){toast("Nije sve spremljeno. Pokušaj ponovno.")}
+  render();
 }
 const renderErrors={};
 function safe(part,fn){try{fn();delete renderErrors[part]}catch(e){renderErrors[part]=(e&&e.message)||String(e);console.error(part,e)}}
