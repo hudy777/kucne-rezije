@@ -1,29 +1,29 @@
 <title>Kućne režije</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: phone-app shell — green gradient header with a glassy total card, white rounded cards below, fixed bottom bar with a central add button */
 /* --g-soft: light tint used on the dark header and dock */
 :root{
   --g-soft:#c6f5cf;
-  --bg:#f3f6f2; --card:#ffffff; --card2:#f2f7f1; --ink:#14231a; --muted:#6c7b71; --line:#e3ebe2;
+  --bg:#ffffff; --card:#f3f4f5; --card2:#ffffff; --ink:#17181a; --muted:#5f6368; --line:#e0e2e5; --sheet:#ffffff;
   --g1:#0b3d22; --g2:#14612f; --g3:#1f8a3f; --g4:#3fb35a; --gl:#dff2e1;
   --on-g:#ffffff; --on-g-muted:#bfe3c6;
   --red:#e5484d; --redbg:#fde8e8; --ok:#1f8a3f; --okbg:#e2f4e4; --due:#c2570f; --duebg:#fdeedd;
   --p1:#1f8a3f; --p2:#e0852b; --p3:#4c6fd1; --p4:#c04a8e;
-  --font:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  --font:"Outfit",system-ui,-apple-system,sans-serif;
   --shadow:0 1px 2px rgba(15,50,25,.05),0 10px 24px -14px rgba(15,50,25,.25);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0c130e; --card:#151f18; --card2:#1b271e; --ink:#e7f0e9; --muted:#93a698; --line:#253328;
+  --bg:#141618; --card:#1d2023; --card2:#282c30; --ink:#f3f4f5; --muted:#a9adb3; --line:#33373c; --sheet:#1d2023;
   --g1:#062615; --g2:#0d4322; --g3:#1a7034; --g4:#4cc469; --gl:#173a20;
   --on-g:#f1fbf3; --on-g-muted:#9fd1aa;
   --red:#f26d71; --redbg:#3a1c1d; --ok:#5ed27b; --okbg:#173322; --due:#f2a463; --duebg:#3a2617;
   --p1:#4cc469; --p2:#f0a057; --p3:#88a3f2; --p4:#e47fbb;
   --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 28px -16px rgba(0,0,0,.7); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0c130e; --card:#151f18; --card2:#1b271e; --ink:#e7f0e9; --muted:#93a698; --line:#253328;
+  --bg:#141618; --card:#1d2023; --card2:#282c30; --ink:#f3f4f5; --muted:#a9adb3; --line:#33373c; --sheet:#1d2023;
   --g1:#062615; --g2:#0d4322; --g3:#1a7034; --g4:#4cc469; --gl:#173a20;
   --on-g:#f1fbf3; --on-g-muted:#9fd1aa;
   --red:#f26d71; --redbg:#3a1c1d; --ok:#5ed27b; --okbg:#173322; --due:#f2a463; --duebg:#3a2617;
@@ -306,22 +306,83 @@ body.ro #namesHint{display:none}
   font-weight:700;font-size:.85rem;padding:10px 16px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== ZAJEDNIČKI IZGLED (isti u svim aplikacijama; mijenja se samo boja) ===== */
+.u-head{background:var(--u-head);color:var(--u-hink);border-radius:0 0 32px 32px}
+.u-in{max-width:1240px;margin:0 auto;padding:22px max(5vw,20px) 24px;display:flex;flex-direction:column;gap:16px}
+.u-row{display:flex;align-items:center;gap:12px}
+.u-ico{flex:none;width:46px;height:46px}.u-ico>rect{fill:var(--u-ibg)}.u-ico>g{stroke:var(--u-ifg)}
+.u-head h1{flex:1 1 auto;margin:0;font-size:25px;font-weight:700;line-height:1.1;letter-spacing:0;color:inherit}
+.u-tema{flex:none;width:46px;height:46px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--u-tint);color:var(--u-hink);display:grid;place-items:center;cursor:pointer}
+.u-tema:hover{filter:brightness(1.08)}
+.u-sun{display:none}:root.u-dark .u-sun{display:inline}:root.u-dark .u-moon{display:none}
+.u-main{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 36px}
+.u-key{flex:0 1 auto}.u-key .u-lab{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:17px;font-weight:500;color:var(--u-hmut)}
+.u-big{display:block;font-size:clamp(50px,17vw,80px);font-weight:700;line-height:1;letter-spacing:-.04em;white-space:nowrap;color:var(--u-num);font-variant-numeric:normal}
+.u-sub{display:block;font-size:15px;color:var(--u-hmut);margin-top:6px}
+.u-stats{flex:1 1 340px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.u-stat{background:var(--u-tint);border-radius:18px;padding:11px 16px}
+.u-stat span,.u-stat small{display:block;font-size:15px;line-height:1.35;color:var(--u-hmut)}.u-stat small{font-size:14px}
+.u-stat b{display:block;font-size:24px;font-weight:700;line-height:1.25;white-space:nowrap;font-variant-numeric:normal}
+.u-nav{display:flex;gap:2px;background:var(--u-nav);border-radius:32px;padding:6px}
+.u-nav button{min-height:44px;border:0;border-radius:24px;background:transparent;color:#d5d8dc;padding:0 18px;font-weight:600;font-size:16px;white-space:nowrap;cursor:pointer}
+.u-nav button:hover{color:#fff}.u-nav button.on{color:#fff}
+.u-nav button.u-add{background:var(--u-c);color:var(--u-on);font-weight:700}
+.u-bars{display:flex;align-items:flex-end;gap:clamp(4px,1vw,14px);height:132px}
+.u-bar{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;text-align:center;font-size:13px;color:var(--u-mut,var(--mut));position:relative}
+.u-bar i{display:block;background:var(--u-c);border-radius:5px;min-height:3px}
+.u-bar b{font-size:13px;font-weight:600;color:var(--u-ink,var(--ink));white-space:nowrap}
+@media(max-width:760px){.u-nav{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:8;padding:8px;box-shadow:0 8px 28px rgba(0,0,0,.28)}.u-nav button{flex:1 1 0;padding:0 6px;font-size:15px;min-height:48px}.u-nav button.u-add{flex:1.25 1 0;font-size:16px}.u-key{flex:1 1 100%}.u-stats{flex-basis:100%;grid-template-columns:repeat(2,minmax(0,1fr))}.u-bars{height:112px}.u-bar b{display:none}.u-pad{padding-bottom:104px}}
+@media(max-width:400px){.u-stat{padding:10px 12px}.u-stat b{font-size:21px}.u-bar{font-size:12px}}
+
+:root{--u-c:color-mix(in srgb,var(--g2) 45%,var(--g3));--u-on:#fff;--u-head:var(--u-c);--u-hink:#fff;--u-hmut:#fff;--u-num:#fff;--u-tint:rgba(0,0,0,.2);--u-ibg:#fff;--u-ifg:var(--u-c);--u-nav:#17181a;--u-val:#17181a;--u-acc:var(--u-c);--shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--u-c:var(--g4);--u-on:#141618;--u-head:#22252a;--u-hink:#f3f4f5;--u-hmut:#c3c6cb;--u-num:var(--g4);--u-tint:#30343a;--u-ibg:var(--g4);--u-ifg:#141618;--u-nav:#2a2d32;--u-val:var(--g4);--u-acc:var(--g4)}}
+:root[data-theme="dark"]{--u-c:var(--g4);--u-on:#141618;--u-head:#22252a;--u-hink:#f3f4f5;--u-hmut:#c3c6cb;--u-num:var(--g4);--u-tint:#30343a;--u-ibg:var(--g4);--u-ifg:#141618;--u-nav:#2a2d32;--u-val:var(--g4);--u-acc:var(--g4)}
+.top{background:var(--u-head);color:var(--u-hink);border-radius:0 0 32px 32px;overflow:visible;--on-g:var(--u-hink);--on-g-muted:var(--u-hmut);--g-soft:var(--u-hink)}
+.top::before,.art{display:none}
+.u-title{flex:1 1 auto;min-width:0}.top h1{margin:0;font-size:25px;font-weight:700;line-height:1.1}.top #pageSub{margin:2px 0 0;font-size:15px;color:var(--u-hmut)}
+.krm{position:relative;min-height:44px;margin-top:16px}
+.krm:has(.month[style*="hidden"]):has(.balance[hidden]){display:none}
+.month{position:absolute;right:0;top:0;z-index:1;background:var(--u-tint);border:0;padding:3px}.month button{width:38px;height:38px;font-size:1.3rem}.month span{font-size:.95rem;font-weight:600;min-width:76px}
+.balance{margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.balance .lbl{font-size:17px;font-weight:500;line-height:44px;color:var(--u-hmut)}
+.balance .big{font-size:clamp(46px,16.5vw,76px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:0;color:var(--u-num);white-space:nowrap}
+.trend{font-size:15px;font-weight:500}
+.top-actions{margin-top:16px}.ghost,.ro-banner{min-height:40px;border:0;background:var(--u-tint);font-size:15px;font-weight:600;padding:8px 16px}
+.card,.person{border-radius:24px;box-shadow:none}.card{padding:18px}
+.person.group{background:var(--card)}
+.sec-head h2,.sheet h3{font-size:20px;font-weight:700;letter-spacing:0}
+.sheet{background:var(--sheet);border-radius:32px 32px 0 0}.sheet .field input,.sheet .rec-in input,.r-top input,.xfer textarea,#iIn{background:var(--card)}:root[data-theme="dark"] .sheet .field input{background:var(--card2)}
+.toggle,.who button,.preset,.theme,.r-who button{background:var(--sheet)}.toggle{background:var(--bg)}.toggle[aria-pressed="true"]{background:var(--okbg)}
+.who button[aria-pressed="true"],.preset.sel{background:var(--gl)}
+.b-amt,.rec-amt,.cat-row .ca,.month-row .mt,.owe,.stat .v{font-weight:700}.b-amt:not(.neg),.rec-amt,.cat-row .ca,.month-row .mt{color:var(--u-val)}
+.bar,.cat-row .cb i{background:var(--u-c)}.bar{border-radius:5px}.bars.y12 .bar{border-radius:5px}
+.primary,.rec-in button,.rec-all,.month-row.cur .mi{background:var(--u-c);color:var(--u-on)}.primary{border-radius:28px;font-weight:700}.rec-in button,.rec-all{border-radius:22px}
+.linkbtn,.tile,.preset .ic,.month-row .mi,.g-tag,.tag,.ystats>div:first-child .v,.preview b,.stat.l .ico{color:var(--u-acc)}.month-row.cur .mi{color:var(--u-on)}#lineBack{background:var(--u-acc)!important}.pick input{accent-color:var(--u-acc)}
+.krm:has(.balance[hidden]):not(:has(.month[style*="hidden"]))+.top-actions{margin-top:-42px;padding-right:176px}.krm:has(.balance[hidden])+.top-actions .ro-banner{border-radius:18px}
+.yswitch{background:var(--card);box-shadow:none}
+.dock{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:0 6px;background:var(--u-nav);border-radius:38px;box-shadow:0 8px 28px rgba(0,0,0,.28);max-width:536px;margin:0 auto}
+.dock nav{height:74px;grid-template-columns:1fr 1fr 70px 1fr 1fr}
+.dock .nav{font-size:13px;font-weight:500;color:#b9bcc1;min-height:56px;justify-content:center}.dock .nav.on{color:#fff;font-weight:600}
+.lockb{background:var(--u-nav);border-color:#b9bcc1;color:#fff}
+.fab{width:60px;height:60px;border:0;transform:none;background:var(--u-c);color:var(--u-on);box-shadow:none}.fab:active{transform:scale(.95)}
+.app{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}
+.toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 </style>
 
 
 
 <div class="app">
   <header class="top pad">
-    <div class="top-row">
-      <div class="hello"><h1 id="greet">Bok 👋</h1><p id="pageSub">Pregled kućnih režija</p></div>
+    <div class="u-row"><svg class="u-ico" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14"/><g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22 22 11l12 11M14 19v14h16V19M19 33v-8h6v8"/></g></svg><div class="u-title"><h1>Kućne režije</h1><p id="pageSub">Pregled kućnih režija</p><span id="greet" hidden></span></div><button type="button" class="u-tema" id="uTema" aria-label="Promijeni temu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="u-moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/><g class="u-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button></div>
+    <div class="krm">
       <div class="month">
         <button id="prev" aria-label="Prethodni mjesec">‹</button>
         <span id="monthLabel">—</span>
         <button id="next" aria-label="Sljedeći mjesec">›</button>
       </div>
-    </div>
     <div class="balance" id="balance">
-      <div class="lbl">Stalne režije ovaj mjesec</div>
+      <div class="lbl">Stalne režije</div>
       <div class="big num" id="total">0,00 €</div>
       <div class="trend" id="trend" hidden></div>
       <svg class="art" viewBox="0 0 128 128" aria-hidden="true">
@@ -334,6 +395,7 @@ body.ro #namesHint{display:none}
         <rect x="48" y="80" width="20" height="34" rx="3" style="fill:var(--g1)" opacity=".55"/>
         <circle cx="96" cy="94" r="18" fill="#f2c94c"/><text x="96" y="101" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="20" fill="#7a5a00">€</text>
       </svg>
+    </div>
     </div>
     <div class="top-actions">
       <button class="ghost" id="loginBtn" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" style="vertical-align:-2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Prijava</button>
@@ -1169,7 +1231,7 @@ function applyTheme(){
   const dark=`--g1:${t.d1};--g2:${t.d2};--g3:${t.d3};--g4:${t.d4};--gl:${t.dgl};--g-soft:${t.soft};--on-g-muted:color-mix(in srgb,${t.soft} 70%,${t.d1});--p1:${t.d4}`;
   // doubled :root outranks the page's own token blocks wherever this <style> lands in the document
   el.textContent=`:root:root{${light}}@media (prefers-color-scheme:dark){:root:root:not([data-theme="light"]){${dark}}}:root:root[data-theme="dark"]{${dark}}`;
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t.g1;
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t.g2;
 }
 function openColorSheet(){
   $("themePick").innerHTML=Object.entries(THEMES).map(([k,t])=>`<button type="button" class="theme" data-th="${k}" aria-pressed="${k===themeName}"><i style="background:linear-gradient(160deg,${t.g4},${t.g2})"></i>${t.n}</button>`).join("");
@@ -1260,5 +1322,12 @@ $("lForm").addEventListener("submit",async e=>{
     $("lStatus").textContent=c.includes("network")?"Nema interneta. Pokušaj ponovno.":c.includes("too-many")?"Previše pokušaja. Pričekaj par minuta.":"Pogrešan email ili lozinka."}
   finally{$("lSubmit").disabled=false}
 });
+
+/* tema: prati uređaj dok je ne promijeniš gumbom, a izbor se pamti */
+{const R=document.documentElement,K='ui-tema',mq=matchMedia('(prefers-color-scheme: dark)');let pick=null;try{pick=localStorage.getItem(K)}catch{}
+const dark=()=>R.dataset.theme?R.dataset.theme==='dark':mq.matches;
+const show=()=>{if(pick&&R.dataset.theme!==pick)R.dataset.theme=pick;R.classList.toggle('u-dark',dark());};
+document.getElementById('uTema').addEventListener('click',()=>{pick=dark()?'light':'dark';try{localStorage.setItem(K,pick)}catch{}show();});
+mq.addEventListener('change',show);new MutationObserver(show).observe(R,{attributes:true,attributeFilter:['data-theme']});show();}
 </script>
 
