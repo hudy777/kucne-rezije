@@ -16,18 +16,21 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Ključ za potpisivanje nije u repozitoriju: GitHub Actions ga uzima iz tajnih postavki (Secrets)
+    def kljuc = System.getenv('REZIJE_KEYSTORE')
     signingConfigs {
-        // Stalni ključ: svaka nova verzija instalira se preko stare bez brisanja podataka
-        rezije {
-            storeFile file('rezije.keystore')
-            storePassword 'rezije123'
-            keyAlias 'rezije'
-            keyPassword 'rezije123'
+        if (kljuc) {
+            rezije {
+                storeFile file(kljuc)
+                storePassword System.getenv('REZIJE_LOZINKA')
+                keyAlias 'rezije'
+                keyPassword System.getenv('REZIJE_LOZINKA')
+            }
         }
     }
     buildTypes {
         debug {
-            signingConfig signingConfigs.rezije
+            if (kljuc) { signingConfig signingConfigs.rezije }
         }
         release {
             minifyEnabled false

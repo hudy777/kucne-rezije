@@ -35,9 +35,28 @@ jobs:
         with:
           path: www
 
+      # Bez ključa se APK preskače, a stranica (i aplikacija koja je učitava) se svejedno objavi
+      - name: Pripremi ključ za potpisivanje
+        id: kljuc
+        shell: bash
+        env:
+          KLJUC: ${{ secrets.REZIJE_KLJUC_BASE64 }}
+          LOZINKA: ${{ secrets.REZIJE_LOZINKA }}
+        run: |
+          if [ -n "$KLJUC" ] && [ -n "$LOZINKA" ]; then
+            printf '%s' "$KLJUC" | base64 -di > "$RUNNER_TEMP/rezije.keystore"
+            echo "ima=da" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Ključ nije postavljen u Secrets, pa se APK ne gradi. Stranica se objavljuje."
+          fi
+
       - name: Izgradi APK
+        if: steps.kljuc.outputs.ima == 'da'
         working-directory: android
         shell: bash
+        env:
+          REZIJE_KEYSTORE: ${{ runner.temp }}/rezije.keystore
+          REZIJE_LOZINKA: ${{ secrets.REZIJE_LOZINKA }}
         run: |
           chmod +x gradlew
           set -o pipefail
@@ -59,6 +78,7 @@ jobs:
           git push -f origin build-log
 
       - name: Objavi APK za preuzimanje
+        if: steps.kljuc.outputs.ima == 'da'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
